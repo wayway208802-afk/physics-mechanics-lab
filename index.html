@@ -266,9 +266,213 @@
     .c-primary { color: var(--primary); }
     .c-success { color: var(--success); }
     .c-warning { color: var(--warning); }
+    .c-error { color: var(--error); }
     .c1 { color: var(--c1); }
     .c2 { color: var(--c2); }
     .c3 { color: var(--c3); }
+
+    /* ===== Question-Type Guide Styles ===== */
+    .guide-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+    .guide-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .guide-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .guide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .guide-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .guide-tab:hover { border-color: var(--primary); }
+    .guide-tab.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .guide-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .guide-tab.active .guide-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .guide-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .guide-card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag-hot {
+      background: var(--warning-bg);
+      border-color: transparent;
+      color: var(--warning);
+    }
+    .tag-key {
+      background: var(--success-bg);
+      border-color: transparent;
+      color: var(--success);
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .guide-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .guide-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .guide-block-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .guide-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--fg);
+    }
+    .guide-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .guide-steps li + li { margin-top: 3px; }
+    .formula-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border-left: 3px solid var(--primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--fg);
+      overflow-x: auto;
+    }
+    .example-box {
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .example-stem {
+      margin: 0 0 8px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .example-ans {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--success-bg);
+      border-left: 3px solid var(--success);
+      font-size: 13px;
+      line-height: 1.7;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .pitfall-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--error-bg);
+      border-left: 3px solid var(--error);
+      font-size: 12.8px;
+      line-height: 1.65;
+    }
+    .pitfall-box strong { color: var(--error); }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 12.5px;
+    }
+    .compare-table th, .compare-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .compare-table th {
+      background: var(--surface);
+      font-weight: 700;
+    }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
@@ -279,7 +483,7 @@
         <div class="logo">F=ma</div>
         <div>
           <h1 class="title">力学破壁工坊 · 高一物理互动游戏</h1>
-          <p class="subtitle">纯离线单文件 · 微信/手机即点即玩（取 g = 10 m/s²）</p>
+          <p class="subtitle">交互实验 · 闯关挑战 · 对应题型讲解（取 g = 10 m/s²）</p>
         </div>
       </div>
       <div class="toolbar">
@@ -420,6 +624,309 @@
       }
     ];
 
+    const GUIDES = {
+      vec: [
+        {
+          id: 'g-vec-1',
+          matchMission: 0,
+          tabTitle: '等大分力与 120° 特例',
+          title: '题型 1：等大共点力合成 & “黄金 120°” 特例',
+          tags: [{ text: '期中/期末高频', cls: 'tag-hot' }, { text: '晾衣绳/对称悬挂', cls: 'tag-key' }],
+          recognize: '题干出现“两根等长细绳对称悬挂重物”“两个大小相等的力夹角变化”或“三力平衡求绳子拉力”。',
+          steps: [
+            '画受力图：画出对称两分力 F₁ = F₂ = F，合力方向必在两力夹角的角平分线上。',
+            '直接套等大分力公式，背熟 5 个高频特殊角，秒算不用开复杂根号。',
+            '若求绳子拉力 T（两绳挂重物 G），由平衡得 F合 = G，故 T = G / (2cos(θ/2))。'
+          ],
+          formula: 'F合 = 2F·cos(θ/2)\n特例：θ=0°⇒2F | θ=60°⇒√3F | θ=90°⇒√2F | θ=120°⇒F | θ=180°⇒0',
+          example: {
+            stem: '【典型例题】用两根等长轻绳将重 G = 20 N 的灯笼对称悬挂在天花板上，两绳夹角 θ = 120°，求每根绳子的拉力 T。若将两挂点拉开使夹角增大到 150°，拉力如何变化？',
+            answer: '① 两绳拉力大小相等 T₁ = T₂ = T，其合力与重力平衡，故 F合 = G = 20 N。<br>② 由“黄金 120°”特例：两等大分力夹角 120° 时 F合 = T，因此 <strong>T = 20 N</strong>。<br>③ 夹角增大到 150° 时，cos(θ/2) 变小，由 T = G / (2cos(θ/2)) 可知<strong>拉力 T 变大</strong>（此时 T > 20 N）。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>合力不一定大于分力！当等大分力夹角 θ > 120° 时，合力反而<strong>小于</strong>分力；并且无论拉力多大，挂重物的绳子都不可能完全拉成一条水平直线。'
+        },
+        {
+          id: 'g-vec-2',
+          matchMission: 1,
+          tabTitle: '直角勾股与正交分解',
+          title: '题型 2：互相垂直合成 & 多力正交分解',
+          tags: [{ text: '通用大招', cls: 'tag-hot' }, { text: '3-4-5 勾股模型', cls: 'tag-key' }],
+          recognize: '两力夹角 90°，或物体受到 3 个及以上不在同一直线上的力，要求求合力大小和方向。',
+          steps: [
+            '建坐标系：尽量让最多的力落在坐标轴上（水平面选水平/竖直，斜面选沿斜面/垂直斜面）。',
+            '先合共线：分别求出 x 轴合力 Fx 和 y 轴合力 Fy（同向相加、反向相减）。',
+            '勾股合成：利用 Fx 与 Fy 互相垂直，用勾股定理求总合力及方向角。'
+          ],
+          formula: 'F合 = √(Fx² + Fy²)   |   tanα = Fy / Fx\n高频勾股数：(3, 4, 5)、(6, 8, 10)、(5, 12, 13)',
+          example: {
+            stem: '【典型例题】光滑水平面上一物体同时受向东的力 F₁ = 6 N、向北的力 F₂ = 8 N、向西的力 F₃ = 12 N，求物体所受合力的大小和方向。',
+            answer: '① 东西方向（共线抵消）：Fx = F₃ − F₁ = 12 − 6 = <strong>6 N（向西）</strong>。<br>② 南北方向：Fy = F₂ = <strong>8 N（向北）</strong>。<br>③ 垂直合成：F合 = √(6² + 8²) = <strong>10 N</strong>，方向西偏北 arctan(4/3) ≈ 53°。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>切忌把不在同一直线上的力直接做代数加减！一定要先按 x、y 轴各自合成，再用勾股定理求最终合力。'
+        },
+        {
+          id: 'g-vec-3',
+          matchMission: 2,
+          tabTitle: '合力范围与三力平衡',
+          title: '题型 3：合力取值范围 & “三力能否平衡”秒判',
+          tags: [{ text: '选择题必考', cls: 'tag-hot' }, { text: '口诀秒杀', cls: 'tag-key' }],
+          recognize: '给出 2 个力问合力可能是多少；或给出 3 个力的大小，问它们的合力最小是多少、能否使物体处于平衡状态。',
+          steps: [
+            '两力合力范围：最大值 Fmax = F₁ + F₂（θ=0°），最小值 Fmin = |F₁ − F₂|（θ=180°）。',
+            '三力能否平衡：任取两力的合力范围看是否包含第三力；更快的口诀是<strong>“两较小力之和 ≥ 最大力”</strong>（类似三角形三边关系）。',
+            '若不能平衡：三力最小合力 Fmin = F大 − (F小1 + F小2)。'
+          ],
+          formula: '|F₁ − F₂| ≤ F合 ≤ F₁ + F₂\n三力平衡充要条件：F小1 + F小2 ≥ F大  ⇒  最小合力为 0',
+          example: {
+            stem: '【典型例题】下列两组共点力，哪组可以使物体保持平衡？另一组的最小合力是多少？<br>① 3 N、5 N、9 N　　② 4 N、7 N、10 N',
+            answer: '① 第 ① 组：两小之和 3 + 5 = 8 N < 9 N，<strong>不能平衡</strong>；最小合力为 9 − (3 + 5) = <strong>1 N</strong>。<br>② 第 ② 组：两小之和 4 + 7 = 11 N ≥ 10 N，<strong>可以平衡</strong>（最小合力为 <strong>0 N</strong>）。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>两力夹角 θ 从 0° 增大到 180° 时合力单调减小；求最小合力时别漏掉绝对值 |F₁ − F₂|，且不要误把“两小之和 = 最大力”判成不能平衡（三力共线也能平衡！）。'
+        }
+      ],
+      slope: [
+        {
+          id: 'g-sl-1',
+          matchMission: 0,
+          tabTitle: '匀速下滑与 μ=tanθ',
+          title: '题型 1：斜面匀速下滑 & “加质量/加竖直力”经典变式',
+          tags: [{ text: '期末高频母题', cls: 'tag-hot' }, { text: '与质量无关', cls: 'tag-key' }],
+          recognize: '物块沿粗糙斜面“恰好匀速下滑”，要求动摩擦因数 μ，或追问叠放砝码、施加竖直向下恒力 F 后是否依然匀速。',
+          steps: [
+            '沿斜面、垂直斜面建立正交坐标系，分解重力：Gx = mg sinθ，Gy = mg cosθ。',
+            '匀速下滑即平衡：沿斜面 f = mg sinθ，垂直斜面 N = mg cosθ。',
+            '代入滑动摩擦 f = μN，两边消去 mg，立得核心结论 <strong>μ = tanθ</strong>（与质量无关）。'
+          ],
+          formula: 'mg sinθ = μmg cosθ  ⇒  μ = tanθ\n加竖直向下的力 F 等效于增重 G′ = mg + F，依然匀速！',
+          example: {
+            stem: '【典型例题】质量 2 kg 的木块沿倾角 37°（sin37°=0.6，cos37°=0.8）的固定斜面匀速下滑。求 μ；若在木块上施加一个竖直向下的恒力 F = 10 N，木块将如何运动？',
+            answer: '① 匀速下滑 ⇒ μ = tan37° = 0.6 / 0.8 = <strong>0.75</strong>。<br>② 施加竖直向下的力 F 后，等效重力变为 G′ = mg + F = 30 N：下滑分力 G′sin37° = 18 N，滑动摩擦力 μG′cos37° = 0.75 × 24 = 18 N，合力仍为 0，故木块<strong>仍保持匀速下滑</strong>！'
+          },
+          pitfall: '<strong>避坑提醒：</strong>只有<strong>竖直向下</strong>的力才等效于增重；如果改为<strong>垂直斜面向下</strong>压物块，支持力 N 和摩擦力增大而下滑分力不变，物块会立即做减速运动！'
+        },
+        {
+          id: 'g-sl-2',
+          matchMission: 1,
+          tabTitle: '静摩擦与临界自锁角',
+          title: '题型 2：斜面静摩擦计算 & 临界倾角（自锁角）判定',
+          tags: [{ text: '头号易错题', cls: 'tag-hot' }, { text: '先判动静', cls: 'tag-key' }],
+          recognize: '给出斜面倾角 θ 和 μ，求物块所受摩擦力大小；或把木板一端缓慢抬高，分析 N 和 f 随 θ 的变化图像。',
+          steps: [
+            '第一步先判动静：比较下滑趋势力 mg sinθ 与最大静摩擦 fmax = μmg cosθ（等价于比较 tanθ 与 μ）。',
+            '若 tanθ ≤ μ（静止）：静摩擦力用平衡方程求 <strong>f静 = mg sinθ</strong>，随 θ 增大而增大。',
+            '若 tanθ > μ（滑动）：滑动摩擦力用公式求 <strong>f滑 = μmg cosθ</strong>，随 θ 增大反而减小！'
+          ],
+          formula: '临界条件：tanθ₀ = μ\nθ ≤ θ₀：f = mg sinθ（正弦上升） | θ > θ₀：f = μmg cosθ（余弦下降）',
+          example: {
+            stem: '【典型例题】质量 m = 2 kg 的物块放在倾角 θ = 30°、动摩擦因数 μ = 0.8 的固定斜面上，求物块受到的摩擦力大小（g = 10 m/s²，√3 ≈ 1.73）。',
+            answer: '① 下滑分力：mg sin30° = 20 × 0.5 = <strong>10 N</strong>。<br>② 最大静摩擦：fmax = μmg cos30° = 0.8 × 20 × (√3/2) ≈ <strong>13.86 N</strong>。<br>③ 因 10 N < 13.86 N，物块保持静止！故静摩擦力 f = mg sin30° = <strong>10 N</strong>（切忌答 13.86 N）。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>80% 的失分源于不管动不动直接套 μmg cosθ！牢记口诀：<strong>“先比后算，静用平衡，动用 μN”</strong>。抬高木板时 f-θ 图像呈现“先增后减”的折线/曲线特征。'
+        },
+        {
+          id: 'g-sl-3',
+          matchMission: 2,
+          tabTitle: '上滑 vs 下滑往返对比',
+          title: '题型 3：斜面匀加速下滑 & 沿斜面上滑（双向往返模型）',
+          tags: [{ text: '计算题压轴常客', cls: 'tag-hot' }, { text: '两段加速度不同', cls: 'tag-key' }],
+          recognize: '物块静止释放沿斜面下滑，或以初速度 v₀ 冲上粗糙斜面再滑回底端，比较上滑和下滑的加速度、时间与速度。',
+          steps: [
+            '沿斜面向下加速：摩擦力沿斜面向上，与下滑分力反向 ⇒ a下 = g sinθ − μg cosθ。',
+            '沿斜面向上减速：摩擦力沿斜面向下，与下滑分力<strong>同向</strong> ⇒ a上 = g sinθ + μg cosθ。',
+            '到最高点先判“停不停”：若 tanθ ≤ μ 会停在最高点；若 tanθ > μ 才下滑，且因 a上 > a下，上滑时间短于下滑时间。'
+          ],
+          formula: '上滑减速：a上 = g(sinθ + μcosθ)\n下滑加速：a下 = g(sinθ − μcosθ)   （必有 a上 > a下）',
+          example: {
+            stem: '【典型例题】物块以 v₀ = 10 m/s 冲上倾角 37°、μ = 0.25 的足够长粗糙斜面（sin37°=0.6，cos37°=0.8），求上滑加速度 a上、最大上滑距离 x，以及滑下时的加速度 a下。',
+            answer: '① 上滑时重分力与摩擦力均沿斜面向下：a上 = 10 × (0.6 + 0.25 × 0.8) = <strong>8 m/s²</strong>。<br>② 上滑最大距离：x = v₀² / (2a上) = 100 / 16 = <strong>6.25 m</strong>。<br>③ 最高点处 tan37° = 0.75 > μ = 0.25，物块会下滑：a下 = 10 × (0.6 − 0.25 × 0.8) = <strong>4 m/s²</strong>。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>物块冲上粗糙斜面到最高点速度为 0 后，<strong>并不一定自动下滑</strong>！一定要比较 tanθ 与 μ；另外切勿把上滑和下滑当成同一个加速度的对称往返运动！'
+        }
+      ],
+      cart: [
+        {
+          id: 'g-c-1',
+          tabTitle: '动力学两类基本问题',
+          title: '题型 1：已知受力求运动 / 已知运动求力（桥梁法）',
+          tags: [{ text: '牛二核心题型', cls: 'tag-hot' }, { text: '加速度是桥梁', cls: 'tag-key' }],
+          recognize: '给出拉力 F、质量 m、摩擦因数 μ 求位移/末速度；或给出加速时间 t、位移 x 反求拉力 F 或摩擦因数 μ。',
+          steps: [
+            '找桥梁 a：由受力求运动先算 a = F合/m，再代运动学公式；由运动求受力先用运动学求 a，再代 F合 = ma。',
+            '水平拉动：N = mg，F − μmg = ma。',
+            '斜向上拉（与水平成 θ 角）：竖直方向 N + F sinθ = mg ⇒ N = mg − F sinθ，再列 F cosθ − μN = ma。'
+          ],
+          formula: '受力分析 ⇄ [ F合 = ma ] ⇄ 加速度 a ⇄ [ 运动学公式 ] ⇄ v, x, t',
+          example: {
+            stem: '【典型例题】质量 m = 2 kg 的小车静止在 μ = 0.2 的水平面上，在水平恒力 F 作用下 2 s 内前进 6 m，求水平拉力 F 的大小。',
+            answer: '① 由运动学求加速度：x = ½at² ⇒ 6 = ½a × 2² ⇒ <strong>a = 3 m/s²</strong>。<br>② 滑动摩擦力：f = μmg = 0.2 × 2 × 10 = <strong>4 N</strong>。<br>③ 由牛顿第二定律：F − f = ma ⇒ F = 4 + 2 × 3 = <strong>10 N</strong>（恰好对应上方小车实验的通关答案！）。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>遇到<strong>斜向上拉</strong>或<strong>斜向下推</strong>时，支持力 N ≠ mg！斜向上拉会减小压力与摩擦力，算 f 前必须先列竖直方向平衡方程求 N。'
+        },
+        {
+          id: 'g-c-2',
+          tabTitle: 'a-F 图像求 m 与 μ',
+          title: '题型 2：粗糙面水平拉动的 a-F 图像斜率与截距',
+          tags: [{ text: '期中期末压轴选择', cls: 'tag-hot' }, { text: '图像秒解', cls: 'tag-key' }],
+          recognize: '题目给出加速度 a 随水平拉力 F 变化的倾斜直线图像（横轴上有截距 F₀），要求质量 m 和动摩擦因数 μ。',
+          steps: [
+            '写出牛顿第二定律函数式：由 F − μmg = ma 化为一次函数 <strong>a = (1/m)F − μg</strong>。',
+            '看斜率求质量：直线斜率 k = Δa / ΔF = 1/m ⇒ <strong>m = 1/k</strong>。',
+            '看截距求 μ：横轴截距 F₀ = μmg（刚拉动时的力）；纵轴反向截距 |a₀| = μg ⇒ <strong>μ = |a₀| / g</strong>。'
+          ],
+          formula: 'a = (1/m)·F − μg\n斜率 k = 1/m  |  横截距 F₀ = μmg  |  纵截距 a₀ = −μg',
+          example: {
+            stem: '【典型例题】粗糙水平面上用水平拉力 F 拉动某物块，测得 F = 4 N 时恰好开始滑动，F = 10 N 时加速度 a = 3 m/s²，求物块质量 m 和动摩擦因数 μ。',
+            answer: '① 在 a-F 图像上过两点 (4, 0) 与 (10, 3)，斜率 k = (3 − 0) / (10 − 4) = 0.5 kg⁻¹。<br>② 质量 m = 1 / k = <strong>2 kg</strong>。<br>③ 由横截距 F₀ = μmg = 4 N ⇒ μ = 4 / (2 × 10) = <strong>0.2</strong>。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>当 F ≤ F₀ 时物体静止（a = 0），直线不过原点！求斜率必须用斜线段上的两点做差 Δa/ΔF，千万不要直接用某点坐标 a/F 代替斜率！'
+        },
+        {
+          id: 'g-c-3',
+          tabTitle: '撤去拉力与刹车陷阱',
+          title: '题型 3：先拉后撤力（多阶段运动）& “停下时间”陷阱',
+          tags: [{ text: '大题必考', cls: 'tag-hot' }, { text: '先算 t停', cls: 'tag-key' }],
+          recognize: '恒力 F 拉动 t₁ 秒后突然撤去拉力，求撤力后经过 t₂ 秒的位移、总位移或某时刻速度。',
+          steps: [
+            '第一阶段（加速）：a₁ = (F − μmg)/m，求出撤力瞬间速度 vm = a₁t₁ 与位移 x₁ = ½a₁t₁²。',
+            '第二阶段（减速）：撤力后仅受滑动摩擦，减速加速度大小 <strong>a₂ = μg</strong>（与质量无关）。',
+            '必做检验：先算停下所需时间 <strong>t停 = vm / a₂</strong>！若题目所给时间 t > t停，物体早已静止，只能代入 t停 计算！'
+          ],
+          formula: '撤力后：a₂ = −μg  |  t停 = vm / (μg)  |  x滑 = vm² / (2μg)',
+          example: {
+            stem: '【典型例题】质量 2 kg、μ = 0.2 的小车在 F = 10 N 水平拉力作用下由静止运动 2 s 后撤去拉力，求撤去拉力后再经 4 s 小车滑行的位移。',
+            answer: '① 加速阶段：a₁ = (10 − 4)/2 = 3 m/s²，2 s 末速度 vm = 3 × 2 = <strong>6 m/s</strong>。<br>② 撤力后减速加速度大小：a₂ = μg = 0.2 × 10 = <strong>2 m/s²</strong>。<br>③ 停下时间 t停 = vm / a₂ = 6 / 2 = <strong>3 s < 4 s</strong>！说明第 3 s 末已停下，实际滑行位移 x₂ = vm² / (2a₂) = 36 / 4 = <strong>9 m</strong>。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>如果直接把 t = 4 s 代入 v₀t − ½a₂t²，会算出“物块停下后倒车往回跑”的荒谬结果！减速题第一步永远先算 t停。'
+        }
+      ],
+      elevator: [
+        {
+          id: 'g-el-1',
+          tabTitle: '四象限超重失重判定',
+          title: '题型 1：电梯 / 体重秤超重、失重、完全失重快速判定',
+          tags: [{ text: '必考概念题', cls: 'tag-hot' }, { text: '只看加速度方向', cls: 'tag-key' }],
+          recognize: '电梯上升/下降变速、人在体重秤上下蹲/起立、蹦极、抛体、太空失重等场景，判断台秤示数（视重）与真实重力的关系。',
+          steps: [
+            '核心铁律：超重还是失重<strong>只取决于加速度 a 的方向</strong>，与速度方向（向上还是向下）毫无关系！',
+            'a 向上（向上加速 或 向下减速）⇒ N = m(g + a) > mg ⇒ <strong>超重</strong>。',
+            'a 向下（向下加速 或 向上减速）⇒ N = m(g − a) < mg ⇒ <strong>失重</strong>；当 a = g 向下时 N = 0 ⇒ <strong>完全失重</strong>。'
+          ],
+          formula: '取向上为正：N − mg = ma  ⇒  N = m(g + a)\n口诀：a上超重，a下失重，a=g向下完全失重',
+          example: {
+            stem: '【典型例题】质量 m = 50 kg 的同学站在电梯体重秤上，电梯以 a = 2 m/s² 的加速度<strong>向下减速</strong>准备停在一楼，求体重秤示数及人对秤的压力。',
+            answer: '① “向下减速”说明速度向下、加速度与速度反向，即<strong>加速度方向向上</strong>（a = +2 m/s²），属于<strong>超重</strong>。<br>② 由 N − mg = ma 得 N = 50 × (10 + 2) = <strong>600 N</strong>。<br>③ 由牛顿第三定律，人对体重秤的压力大小为 <strong>600 N</strong>，方向竖直向下。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>① 超重/失重时物体的<strong>真实重力 mg 始终不变</strong>，改变的只是支持力/拉力（视重）；② 经典变式“人在秤上快速下蹲”是先向下加速（失重）、再向下减速（超重）！'
+        },
+        {
+          id: 'g-el-2',
+          tabTitle: 'FN-t 压力传感器图像',
+          title: '题型 2：电梯压力传感器 FN-t 图像与运动还原',
+          tags: [{ text: '图像综合高频', cls: 'tag-hot' }, { text: '面积法求高度', cls: 'tag-key' }],
+          recognize: '给出电梯从静止启动到停下过程中，压力传感器示数 FN 随时间 t 变化的折线/阶梯图，问电梯上升还是下降、最大速度或运行高度。',
+          steps: [
+            '先定方向：由静止出发，第一段 FN > mg（超重，a 向上）必为<strong>上升</strong>；第一段 FN < mg（失重，a 向下）必为<strong>下降</strong>。',
+            '分段算加速度：用 a = (FN − mg) / m 求出每段加速度的大小和方向。',
+            '画 v-t 草图：用梯形/三角形面积直接求出电梯上升或下降的总高度 H。'
+          ],
+          formula: 'a = (FN − mg) / m\n由静止出发：先超后失 ⇒ 上楼  |  先失后超 ⇒ 下楼',
+          example: {
+            stem: '【典型例题】质量 50 kg 的人乘电梯由静止出发，台秤示数：0~2 s 为 600 N，2~5 s 为 500 N，5~7 s 为 400 N。判断电梯上楼还是下楼，并求总位移 H。',
+            answer: '① 重力 mg = 500 N。0~2 s 示数 600 N > 500 N（先超重），故电梯<strong>向上运动（上楼）</strong>。<br>② 0~2 s：a₁ = (600 − 500)/50 = +2 m/s²，末速 vm = 4 m/s，h₁ = ½ × 2 × 2² = 4 m。<br>③ 2~5 s（3 s）：匀速，h₂ = 4 × 3 = 12 m。<br>④ 5~7 s（2 s）：a₃ = (400 − 500)/50 = −2 m/s²，刚好减至 0，h₃ = ½ × 4 × 2 = 4 m。<br>⑤ 总高度 H = 4 + 12 + 4 = <strong>20 m</strong>。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>不要把中间 FN = mg 的阶段误认为“电梯静止”，其实这是电梯以最大速度<strong>匀速运行</strong>的阶段！'
+        }
+      ],
+      quiz: {
+        q1: {
+          title: '对应题型：静摩擦力的有无、方向与大小判定',
+          tags: [{ text: '概念辨析必考', cls: 'tag-hot' }, { text: '假设法', cls: 'tag-key' }],
+          recognize: '考查“静摩擦力能否做动力”“运动物体是否受静摩擦”“静摩擦怎么求大小”。',
+          steps: [
+            '判方向（假设法）：假设接触面突然光滑，看物体相对接触面往哪滑动，静摩擦就与该<strong>相对运动趋势</strong>相反。',
+            '判动力/阻力：看静摩擦与物体<strong>对地运动方向</strong>同向还是反向——同向就是动力（如传送带带木块加速、人走路）。',
+            '求大小：静摩擦是被动力，不能用 μN 直接算，必须由<strong>受力平衡</strong>或<strong>牛顿第二定律</strong>求得（且 0 < f静 ≤ fmax）。'
+          ],
+          formula: '方向：与“相对运动趋势”相反（可与运动同向、反向甚至垂直）\n大小：平衡时 f静 = F外，加速时 f静 = ma',
+          example: {
+            stem: '【变式练习】质量 2 kg 的木块随水平传送带一起以 a = 1.5 m/s² 向右匀加速运动（无相对滑动），求木块受到的静摩擦力大小和方向。',
+            answer: '木块相对传送带静止但一起向右加速，提供水平加速度的力只能是静摩擦力！由牛二定律 f静 = ma = 2 × 1.5 = <strong>3 N</strong>，方向<strong>水平向右</strong>（与运动同向，充当动力！）。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>“静止的物体”可以不受静摩擦（如水平桌面上的静止书本），而“运动的物体”也可以受静摩擦（如随传送带匀速/加速运动的木块）！'
+        },
+        q2: {
+          title: '对应题型：作用力与反作用力 vs 二力平衡（四同三异）',
+          tags: [{ text: '选择题送分/坑题', cls: 'tag-hot' }, { text: '异体 vs 同体', cls: 'tag-key' }],
+          recognize: '给出 4 组力，辨别哪一对是作用力与反作用力，哪一对是平衡力。',
+          steps: [
+            '一秒区分法看<strong>受力物体</strong>：主语宾语互换（A 对 B 与 B 对 A）→ 作用力与反作用力；受力物体是同一个（X 对 A 与 Y 对 A）→ 平衡力。',
+            '看力的性质：相互作用力必为<strong>同种性质</strong>（都是弹力、都是引力或都是摩擦力）；平衡力性质可以不同（如重力与支持力）。',
+            '看同时性：相互作用力<strong>同时产生、同时变化、同时消失</strong>，且绝不能“相互抵消”。'
+          ],
+          table: [
+            ['对比维度', '作用力与反作用力', '一对平衡力'],
+            ['受力物体', '两个不同物体（A对B、B对A）', '同一个物体'],
+            ['力的性质', '一定相同（同弹/同摩/同引）', '可以不同（如重力与支持力）'],
+            ['能否抵消', '不能抵消（作用在不同物体）', '合力为零，效果相互抵消'],
+            ['依赖关系', '同生同灭、同时变化', '撤去其一，另一力仍可存在']
+          ],
+          example: {
+            stem: '【变式练习】鸡蛋碰石头，鸡蛋碎了而石头完好无损。关于鸡蛋对石头的力 F₁ 与石头对鸡蛋的力 F₂，大小关系如何？',
+            answer: 'F₁ 与 F₂ 是一对作用力与反作用力，由牛顿第三定律必有 <strong>F₁ = F₂</strong>！鸡蛋破损是因为蛋壳能承受的最大压力远小于石头，绝不是“石头撞鸡蛋的力更大”。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>拔河比赛赢的一方并不是“拉对方的力更大”（两人拉力永远相等），而是赢家<strong>脚底受到地面的最大静摩擦力更大</strong>！'
+        },
+        q3: {
+          title: '对应题型：超重失重判定 & “下蹲/起立”经典变式',
+          tags: [{ text: '期中期末必考', cls: 'tag-hot' }, { text: '只看 a 方向', cls: 'tag-key' }],
+          recognize: '除了电梯四象限外，还常考“人在体重秤上下蹲/起立”“竖直上抛/跳远空中过程”的超失重判断。',
+          steps: [
+            '先画速度变化：速度向上变大或向下变小 ⇒ 加速度向上 ⇒ <strong>超重</strong>；速度向下变大或向上变小 ⇒ 加速度向下 ⇒ <strong>失重</strong>。',
+            '下蹲过程拆两步：从静止开始先向下加速（失重），快蹲到底时向下减速至静止（超重）⇒ <strong>先失重后超重</strong>。',
+            '起立过程拆两步：先向上加速（超重），快站直时向上减速至静止（失重）⇒ <strong>先超重后失重</strong>。'
+          ],
+          formula: '下蹲：先失重 → 后超重  |  起立：先超重 → 后失重\n空中抛体（不计空气阻力）：无论上升还是下降，a = g 向下 ⇒ 全程完全失重！',
+          example: {
+            stem: '【变式练习】小明站在体重秤上快速完成一次“由站立到蹲下静止”的动作，体重秤示数如何变化？',
+            answer: '重心先向下加速（a 向下，示数<strong>小于</strong>重力，失重），再向下减速至静止（a 向上，示数<strong>大于</strong>重力，超重），最后静止（示数<strong>等于</strong>重力）！即：<strong>先变小、再变大、最后恢复原值</strong>。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>竖直上抛的小球在<strong>上升阶段</strong>也是完全失重！因为上升时只受重力，加速度依然是 g 竖直向下！'
+        },
+        q4: {
+          title: '对应题型：惯性与牛顿第一定律（物理学史与概念）',
+          tags: [{ text: '基础必拿分', cls: 'tag-hot' }, { text: '质量唯一量度', cls: 'tag-key' }],
+          recognize: '考查惯性与速度/外力的关系、力与运动的关系，以及伽利略理想斜面实验的科学方法。',
+          steps: [
+            '惯性本质：一切物体在任何状态（静止、匀速、变速、太空失重）都有惯性，<strong>质量是惯性大小的唯一量度</strong>。',
+            '力与运动：力不是维持物体运动的原因，而是<strong>改变物体运动状态（产生加速度）</strong>的原因。',
+            '牛一定律地位：它是在伽利略理想实验基础上通过科学推理总结的，<strong>不能</strong>由实验直接验证，也不是牛二定律 a=0 时的特例。'
+          ],
+          formula: '惯性大小 ⇔ 质量 m（与 v、a、F、g 均无关）\n不受力或合力为 0 ⇔ 静止或匀速直线运动',
+          example: {
+            stem: '【变式练习】高速行驶的卡车比低速行驶的同型号卡车刹车距离更长，这是因为高速卡车惯性更大吗？',
+            answer: '<strong>不是！</strong>两车质量相同，惯性完全相同。刹车距离更长是因为初速度 v₀ 更大，在相同制动力（相同减速加速度 a）下，由 x = v₀²/(2a) 知刹车距离与 v₀² 成正比。'
+          },
+          pitfall: '<strong>避坑提醒：</strong>考试中看到“物体受到惯性力”“惯性消失了”“速度越大惯性越大”“牛顿第一定律可直接用实验验证”这四类表述，直接判错！'
+        },
+        q5: {
+          title: '对应题型：斜面静态动态平衡 & 整体作用力不变模型',
+          tags: [{ text: '动态平衡入门', cls: 'tag-hot' }, { text: '解析法 + 整体法', cls: 'tag-key' }],
+          recognize: '斜面倾角 θ 缓慢变化、物体始终静止，问支持力 N、静摩擦力 f 以及“斜面对物块的总作用力”如何变化。',
+          steps: [
+            '写出单力函数：物体静止时 N = mg cosθ，f = mg sinθ（0° < θ < 90°）。',
+            '随 θ 增大：cosθ 单调递减 ⇒ <strong>N 减小</strong>；sinθ 单调递增 ⇒ <strong>f 增大</strong>。',
+            '整体看斜面的总作用力：斜面对物块只有 N 和 f 两个力，它们的合力必须与重力 mg 平衡，所以<strong>大小始终等于 mg、方向始终竖直向上</strong>，完全不变！'
+          ],
+          formula: 'N = mg cosθ（随 θ 增大而减小） | f = mg sinθ（随 θ 增大而增大）\n斜面对物块的合力：F斜面 = √(N² + f²) = mg（恒定不变！）',
+          example: {
+            stem: '【变式练习】若上题中倾角 θ 增大到超过临界角 θ₀（物块开始沿斜面加速下滑），继续增大 θ 时，物块受到的滑动摩擦力 f 如何变化？',
+            answer: '开始滑动后变为滑动摩擦力 f滑 = μN = <strong>μmg cosθ</strong>。此时继续增大 θ，cosθ 减小，故滑动摩擦力反而<strong>逐渐减小</strong>！（静止阶段随 sinθ 增大，滑动阶段随 cosθ 减小！）'
+          },
+          pitfall: '<strong>避坑提醒：</strong>题目若问“斜面对物块的作用力”，指的是<strong>支持力 N 与摩擦力 f 的合力</strong>，不是单指支持力！只要物块平衡，这个合力就永远等于 mg！'
+        }
+      }
+    };
+
     const state = {
       mod: 'vec',
       soundOn: true,
@@ -430,7 +937,10 @@
       slopeMission: 0, slopeDeg: 37, slopeMu: 0.3, slopeM: 2, slopeRunning: false, slopePos: 0, slopeVel: 0, slopeFeedback: null,
       newtonSub: 'cart', cartF: 6, cartM: 2, cartMu: 0.2, cartPos: 0, cartVel: 0, cartRunning: false, cartFeedback: null,
       elevAcc: 2, elevDir: 'up', elevM: 50,
-      quizIdx: 0, quizPicked: null
+      quizIdx: 0, quizPicked: null,
+      guideOpen: { vec: true, slope: true, cart: true, elevator: true, quiz: false },
+      guideTab: { vec: 0, slope: 0, cart: 0, elevator: 0 },
+      guideAnsOpen: new Set()
     };
 
     let audioCtx = null;
@@ -517,6 +1027,127 @@
       });
     }
 
+    function renderGuideBody(g, ansKey) {
+      const ansOpen = state.guideAnsOpen.has(ansKey);
+      const tableHtml = g.table ? `
+        <table class="compare-table">
+          <thead><tr>${g.table[0].map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${g.table.slice(1).map(row => `<tr>${row.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      ` : '';
+      const formulaHtml = g.formula ? `<div class="formula-box">${g.formula.replace(/\n/g, '<br>')}</div>` : '';
+      return `
+        <div class="guide-card">
+          <div class="guide-card-head">
+            <h4 class="guide-card-title">${g.title}</h4>
+            <div class="tag-row">
+              ${(g.tags || []).map(t => `<span class="tag ${t.cls || ''}">${t.text}</span>`).join('')}
+            </div>
+          </div>
+          <div class="guide-grid">
+            <div class="guide-block">
+              <div class="guide-block-title c-primary">🎯 考法识别与核心结论</div>
+              <p class="guide-text">${g.recognize}</p>
+              ${formulaHtml}
+              ${tableHtml}
+            </div>
+            <div class="guide-block">
+              <div class="guide-block-title c-success">🧭 解题通法（分步模板）</div>
+              <ol class="guide-steps">
+                ${g.steps.map(s => `<li>${s}</li>`).join('')}
+              </ol>
+            </div>
+          </div>
+          ${g.example ? `
+            <div class="example-box">
+              <p class="example-stem">${g.example.stem}</p>
+              <button type="button" class="btn btn-sm guide-ans-toggle" data-ans="${ansKey}">
+                ${ansOpen ? '🙈 收起完整解析' : '👁️ 查看完整解析'}
+              </button>
+              ${ansOpen ? `<div class="example-ans"><strong>✅ 标准解析：</strong><br>${g.example.answer}</div>` : ''}
+            </div>
+          ` : ''}
+          ${g.pitfall ? `<div class="pitfall-box">⚠️ ${g.pitfall}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function renderGuideSection(key, list, activeMissionIdx = -1) {
+      const open = !!state.guideOpen[key];
+      const idx = Math.min(state.guideTab[key] || 0, list.length - 1);
+      const cur = list[idx];
+      return `
+        <section id="guide-anchor" class="guide-section">
+          <div class="guide-bar">
+            <h3 class="guide-heading">📚 对应题型讲解 <span class="tag">${list.length} 类高频考法</span></h3>
+            <button type="button" class="btn btn-sm guide-toggle" data-gkey="${key}">
+              ${open ? '收起讲解 ▲' : '展开讲解 ▼'}
+            </button>
+          </div>
+          ${open ? `
+            <div class="guide-tabs">
+              ${list.map((item, i) => `
+                <button type="button" class="guide-tab${i === idx ? ' active' : ''}" data-gkey="${key}" data-gi="${i}">
+                  <span>${i + 1}. ${item.tabTitle}</span>
+                  ${item.matchMission === activeMissionIdx ? '<span class="guide-badge">本关对应</span>' : ''}
+                </button>
+              `).join('')}
+            </div>
+            ${renderGuideBody(cur, cur.id)}
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function renderQuizGuideSection(q) {
+      const g = GUIDES.quiz[q.id];
+      if (!g) return '';
+      const open = !!state.guideOpen.quiz;
+      return `
+        <section id="guide-anchor" class="guide-section">
+          <div class="guide-bar">
+            <h3 class="guide-heading">
+              📚 对应题型方法与变式讲解
+              ${state.quizPicked === null ? '<span class="tag">作答后自动展开</span>' : '<span class="tag tag-key">已解锁通法</span>'}
+            </h3>
+            <button type="button" class="btn btn-sm guide-toggle" data-gkey="quiz">
+              ${open ? '收起讲解 ▲' : '展开本题型讲解 ▼'}
+            </button>
+          </div>
+          ${open ? renderGuideBody(g, 'gq-' + q.id) : ''}
+        </section>
+      `;
+    }
+
+    function bindGuideEvents(stage, key, rerender) {
+      const jumpBtn = stage.querySelector('.btn-jump-guide');
+      if (jumpBtn) {
+        jumpBtn.addEventListener('click', () => {
+          if (!state.guideOpen[key]) {
+            state.guideOpen[key] = true;
+            rerender();
+          }
+          const el = document.getElementById('guide-anchor');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      stage.querySelectorAll('.guide-toggle').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.gkey;
+        state.guideOpen[k] = !state.guideOpen[k];
+        rerender();
+      }));
+      stage.querySelectorAll('.guide-tab').forEach(b => b.addEventListener('click', () => {
+        state.guideTab[b.dataset.gkey] = +b.dataset.gi;
+        rerender();
+      }));
+      stage.querySelectorAll('.guide-ans-toggle').forEach(b => b.addEventListener('click', () => {
+        const ak = b.dataset.ans;
+        if (state.guideAnsOpen.has(ak)) state.guideAnsOpen.delete(ak);
+        else state.guideAnsOpen.add(ak);
+        rerender();
+      }));
+    }
+
     // ===== Module 1: Vector Composition =====
     function renderVec() {
       const m = VEC_MISSIONS[state.vecMission];
@@ -531,6 +1162,7 @@
           </div>
           <div class="dot-row">
             ${VEC_MISSIONS.map((vm, i) => `<button data-vi="${i}" class="dot-btn${i === state.vecMission ? ' active' : ''}">${state.cleared.has(vm.id) ? '✓ ' : ''}关${i + 1}</button>`).join('')}
+            <button type="button" class="dot-btn btn-jump-guide">📖 题型讲解</button>
           </div>
         </div>
         <div class="grid-2">
@@ -567,10 +1199,12 @@
             <p class="feedback-msg">${state.vecFeedback.msg}</p>
           </div>
         ` : ''}
+        ${renderGuideSection('vec', GUIDES.vec, state.vecMission)}
       `;
       drawVecCanvas();
-      stage.querySelectorAll('.dot-btn').forEach(b => b.addEventListener('click', () => {
+      stage.querySelectorAll('.dot-btn[data-vi]').forEach(b => b.addEventListener('click', () => {
         state.vecMission = +b.dataset.vi;
+        state.guideTab.vec = state.vecMission;
         Object.assign(state, VEC_MISSIONS[state.vecMission].preset);
         state.vecFeedback = null; renderVec();
       }));
@@ -590,9 +1224,11 @@
       const nxt = document.getElementById('btn-vec-next');
       if (nxt) nxt.addEventListener('click', () => {
         state.vecMission = (state.vecMission + 1) % VEC_MISSIONS.length;
+        state.guideTab.vec = state.vecMission;
         Object.assign(state, VEC_MISSIONS[state.vecMission].preset);
         state.vecFeedback = null; renderVec();
       });
+      bindGuideEvents(stage, 'vec', renderVec);
     }
 
     function drawVecCanvas() {
@@ -640,6 +1276,7 @@
           </div>
           <div class="dot-row">
             ${SLOPE_MISSIONS.map((sm, i) => `<button data-si="${i}" class="dot-btn${i === state.slopeMission ? ' active' : ''}">${state.cleared.has(sm.id) ? '✓ ' : ''}关${i + 1}</button>`).join('')}
+            <button type="button" class="dot-btn btn-jump-guide">📖 题型讲解</button>
           </div>
         </div>
         <div class="grid-2">
@@ -685,10 +1322,12 @@
             <p class="feedback-msg">${state.slopeFeedback.msg}</p>
           </div>
         ` : ''}
+        ${renderGuideSection('slope', GUIDES.slope, state.slopeMission)}
       `;
       drawSlopeCanvas();
-      stage.querySelectorAll('.dot-btn').forEach(b => b.addEventListener('click', () => {
+      stage.querySelectorAll('.dot-btn[data-si]').forEach(b => b.addEventListener('click', () => {
         state.slopeMission = +b.dataset.si;
+        state.guideTab.slope = state.slopeMission;
         Object.assign(state, SLOPE_MISSIONS[state.slopeMission].preset);
         state.slopePos = 0; state.slopeVel = 0; state.slopeRunning = false; state.slopeFeedback = null;
         renderSlope();
@@ -713,10 +1352,12 @@
       const nxt = document.getElementById('btn-slope-next');
       if (nxt) nxt.addEventListener('click', () => {
         state.slopeMission = (state.slopeMission + 1) % SLOPE_MISSIONS.length;
+        state.guideTab.slope = state.slopeMission;
         Object.assign(state, SLOPE_MISSIONS[state.slopeMission].preset);
         state.slopePos = 0; state.slopeVel = 0; state.slopeRunning = false; state.slopeFeedback = null;
         renderSlope();
       });
+      bindGuideEvents(stage, 'slope', renderSlope);
     }
 
     function drawSlopeCanvas() {
@@ -757,14 +1398,18 @@
         : (state.elevDir === 'up' && state.elevAcc < 0) ? '向上减速'
         : (state.elevDir === 'down' && state.elevAcc > 0) ? '向下减速'
         : (state.elevDir === 'down' && state.elevAcc < 0) ? '向下加速' : '匀速运动';
+      const guideKey = state.newtonSub === 'cart' ? 'cart' : 'elevator';
 
       const stage = document.getElementById('stage');
       stage.innerHTML = `
         <div class="stage-head">
           <h2 class="stage-h2">🚀 牛顿第二定律实验室（F合 = ma）</h2>
-          <div class="seg">
-            <button id="sub-cart" class="${state.newtonSub === 'cart' ? 'active' : ''}">小车拉动</button>
-            <button id="sub-elev" class="${state.newtonSub === 'elevator' ? 'active' : ''}">电梯超重失重</button>
+          <div class="dot-row" style="align-items:center">
+            <div class="seg">
+              <button id="sub-cart" class="${state.newtonSub === 'cart' ? 'active' : ''}">小车拉动</button>
+              <button id="sub-elev" class="${state.newtonSub === 'elevator' ? 'active' : ''}">电梯超重失重</button>
+            </div>
+            <button type="button" class="dot-btn btn-jump-guide">📖 题型讲解</button>
           </div>
         </div>
         ${state.newtonSub === 'cart' ? `
@@ -790,6 +1435,7 @@
             </div>
           </div>
           ${state.cartFeedback ? `<div class="feedback${state.cartFeedback.ok ? '' : ' warn'}"><strong>${state.cartFeedback.title}</strong>：${state.cartFeedback.msg}</div>` : ''}
+          ${renderGuideSection('cart', GUIDES.cart)}
         ` : `
           <div class="grid-2">
             <div class="panel">
@@ -815,6 +1461,7 @@
               </p>
             </div>
           </div>
+          ${renderGuideSection('elevator', GUIDES.elevator)}
         `}
       `;
       document.getElementById('sub-cart').addEventListener('click', () => { state.newtonSub = 'cart'; renderNewton(); });
@@ -838,6 +1485,7 @@
         document.getElementById('el-dn').addEventListener('click', () => { state.elevDir = 'down'; renderNewton(); });
         document.getElementById('sl-ea').addEventListener('input', e => { state.elevAcc = +e.target.value; renderNewton(); });
       }
+      bindGuideEvents(stage, guideKey, renderNewton);
     }
 
     function drawCartCanvas() {
@@ -867,7 +1515,7 @@
         <div class="stage-head">
           <div>
             <h2 class="stage-h2">📝 ${q.title}（${state.quizIdx + 1} / ${QUIZ_QS.length}）</h2>
-            <p class="stage-desc">高一力学必考概念辨析，答完即看深度讲解</p>
+            <p class="stage-desc">高一力学必考概念辨析，答完即看深度讲解与对应题型通法</p>
           </div>
           <div class="dot-row">
             ${QUIZ_QS.map((it, i) => `<button data-qi="${i}" class="dot-btn${i === state.quizIdx ? ' active' : ''}">${state.cleared.has(it.id) ? '✓' : i + 1}</button>`).join('')}
@@ -893,17 +1541,30 @@
             <p class="feedback-msg"><strong>名师解析：</strong>${q.explain}</p>
           </div>
         ` : ''}
+        ${renderQuizGuideSection(q)}
       `;
-      stage.querySelectorAll('.dot-btn').forEach(b => b.addEventListener('click', () => { state.quizIdx = +b.dataset.qi; state.quizPicked = null; renderQuiz(); }));
+      stage.querySelectorAll('.dot-btn[data-qi]').forEach(b => b.addEventListener('click', () => {
+        state.quizIdx = +b.dataset.qi;
+        state.quizPicked = null;
+        state.guideOpen.quiz = false;
+        renderQuiz();
+      }));
       stage.querySelectorAll('.opt-btn').forEach(b => b.addEventListener('click', () => {
         if (state.quizPicked !== null) return;
         state.quizPicked = +b.dataset.opt;
+        state.guideOpen.quiz = true;
         if (state.quizPicked === q.ans) markCleared(q.id, 15);
         else beep([280, 220], 0.16, 'sine');
         renderQuiz();
       }));
       const nxt = document.getElementById('btn-q-next');
-      if (nxt) nxt.addEventListener('click', () => { state.quizIdx = (state.quizIdx + 1) % QUIZ_QS.length; state.quizPicked = null; renderQuiz(); });
+      if (nxt) nxt.addEventListener('click', () => {
+        state.quizIdx = (state.quizIdx + 1) % QUIZ_QS.length;
+        state.quizPicked = null;
+        state.guideOpen.quiz = false;
+        renderQuiz();
+      });
+      bindGuideEvents(stage, 'quiz', renderQuiz);
     }
 
     let lastT = 0;
