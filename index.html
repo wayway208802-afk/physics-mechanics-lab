@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="高一物理必修一力学交互式实验与闯关游戏：力的合成、斜面摩擦、牛顿第二定律与超重失重，纯离线单文件即点即玩！" />
+  <title>力学破壁工坊 · 高一物理力学互动游戏（离线版）</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.12);
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.12);
+      --c1: #2563eb;
+      --c2: #ea580c;
+      --c3: #9333ea;
+      --c4: #0d9488;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    html.dark {
+      --bg: #0b1120;
+      --card: #151e32;
+      --surface: #0f172a;
+      --border: #26334d;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --error: #ef4444;
+      --error-bg: rgba(239, 68, 68, 0.14);
+      --c1: #38bdf8;
+      --c2: #fb923c;
+      --c3: #c084fc;
+      --c4: #2dd4bf;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 12px 32px;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--primary); color: var(--primary-fg);
+      display: flex; align-items: center; justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800; font-size: 13px; flex-shrink: 0;
+    }
+    .title { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600;
+    }
+    .btn {
+      appearance: none; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg);
+      padding: 8px 12px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      touch-action: manipulation; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-full { width: 100%; padding: 11px 14px; font-size: 14px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 768px) {
+      .tabs { grid-template-columns: repeat(4, 1fr); }
+    }
+    .tab-btn {
+      text-align: left; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      cursor: pointer; display: flex; align-items: center; gap: 9px;
+      transition: all 0.15s ease; box-shadow: var(--shadow);
+    }
+    .tab-btn.active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .tab-icon { font-size: 20px; flex-shrink: 0; }
+    .tab-title { font-weight: 700; font-size: 13px; line-height: 1.25; }
+    .tab-sub { font-size: 11.5px; opacity: 0.8; margin-top: 2px; }
+
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 640px) {
+      .stage { padding: 20px; }
+    }
+    .stage-head {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 14px;
+    }
+    .stage-h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    .stage-desc { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .dot-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dot-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--fg);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .dot-btn.active {
+      background: var(--primary); color: var(--primary-fg); border-color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (min-width: 820px) {
+      .grid-2 { grid-template-columns: 7fr 5fr; }
+    }
+
+    .canvas-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      overflow: hidden;
+    }
+    canvas { display: block; width: 100%; height: 280px; }
+    .legend {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+      font-size: 12px; color: var(--muted); margin-top: 8px; padding: 0 2px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .panel + .panel { margin-top: 10px; }
+    .panel-accent { border-color: var(--primary); }
+
+    .slider-group { margin-bottom: 12px; }
+    .slider-group:last-child { margin-bottom: 0; }
+    .slider-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; margin-bottom: 6px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 7px; border-radius: 999px;
+      background: var(--border); outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--primary); border: 2px solid var(--card);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); cursor: pointer;
+    }
+    input[type="range"]:disabled { opacity: 0.4; }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .kv {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; padding: 3px 0;
+    }
+    .kv-sep { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 6px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-row .btn { flex: 1; }
+
+    .feedback {
+      margin-top: 14px; padding: 13px 14px; border-radius: 12px;
+      border: 2px solid var(--success); background: var(--surface);
+      animation: fadeIn 0.2s ease-out;
+    }
+    .feedback.warn { border-color: var(--warning); }
+    .feedback-head {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px; margin-bottom: 6px;
+    }
+    .feedback-msg { margin: 0; font-size: 13px; line-height: 1.65; }
+
+    .seg {
+      display: inline-flex; padding: 3px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .seg button.active { background: var(--primary); color: var(--primary-fg); }
+
+    .quiz-stem {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 600;
+      margin-bottom: 12px; line-height: 1.6;
+    }
+    .opt-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 13px 14px; border-radius: 12px;
+      border: 2px solid var(--border); background: var(--surface); color: var(--fg);
+      font-size: 13.5px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-bg); font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--error); background: var(--error-bg); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+      background: var(--fg); color: var(--bg);
+      padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); z-index: 99;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    .c-primary { color: var(--primary); }
+    .c-success { color: var(--success); }
+    .c-warning { color: var(--warning); }
+    .c1 { color: var(--c1); }
+    .c2 { color: var(--c2); }
+    .c3 { color: var(--c3); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">F=ma</div>
+        <div>
+          <h1 class="title">力学破壁工坊 · 高一物理互动游戏</h1>
+          <p class="subtitle">纯离线单文件 · 微信/手机即点即玩（取 g = 10 m/s²）</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="pill">
+          <span>⚡ <strong id="stat-score" class="mono c-primary">0</strong> 分</span>
+          <span style="opacity:.4">|</span>
+          <span>🏅 <strong id="stat-cleared" class="mono c-success">0</strong> / 12 项</span>
+        </div>
+        <button id="btn-share" class="btn btn-sm">📤 分享成绩</button>
+        <button id="btn-theme" class="btn btn-sm">🌙 深色</button>
+        <button id="btn-sound" class="btn btn-sm">🔊 音效</button>
+      </div>
+    </header>
+
+    <nav id="mod-tabs" class="tabs"></nav>
+    <main id="stage" class="stage"></main>
+  </div>
+
+  <div id="toast" class="toast">已复制成绩单，可直接粘贴发给微信好友！</div>
+
+  <script>
+    const G = 10;
+    const MODULES = [
+      { id: 'vec', icon: '📐', title: '力的合成与分解', sub: '平行四边形定则' },
+      { id: 'slope', icon: '⛰️', title: '斜面受力与摩擦', sub: '正交分解与临界角' },
+      { id: 'newton', icon: '🚀', title: '牛顿第二定律', sub: '小车实验与超重失重' },
+      { id: 'quiz', icon: '📝', title: '易错题诊断', sub: '5 大经典坑点解析' }
+    ];
+
+    const VEC_MISSIONS = [
+      {
+        id: 'v1', title: '挑战 1：寻找“黄金 120° 角”',
+        desc: '保持 F₁ = 10 N、F₂ = 10 N，调节两力夹角 θ，使合力 F合 恰好等于 10 N！',
+        preset: { f1: 10, f2: 10, theta: 45 },
+        check: (f1, f2, th, fRes) => Math.abs(f1 - 10) < 0.1 && Math.abs(f2 - 10) < 0.1 && Math.abs(fRes - 10) < 0.15,
+        explain: '当两个等大分力 F₁ = F₂ = F 且夹角 θ = 120° 时，平行四边形由两个等边三角形拼成，故合力 F合 = F = 10 N！这是高一力学最高频特例。'
+      },
+      {
+        id: 'v2', title: '挑战 2：勾股直角合成',
+        desc: '设 F₁ = 6 N、F₂ = 8 N，调节夹角 θ，使合力 F合 恰好等于 10 N。',
+        preset: { f1: 6, f2: 8, theta: 30 },
+        check: (f1, f2, th, fRes) => Math.abs(f1 - 6) < 0.1 && Math.abs(f2 - 8) < 0.1 && Math.abs(fRes - 10) < 0.15,
+        explain: '当 θ = 90° 时，由勾股定理 F合 = √(6² + 8²) = 10 N！分力不变时，夹角 θ 越大，合力越小（范围 |F₁−F₂| ≤ F合 ≤ F₁+F₂）。'
+      },
+      {
+        id: 'v3', title: '挑战 3：反向抵消求最小合力',
+        desc: '保持 F₁ = 12 N、F₂ = 8 N，调出它们能合成的最小合力。',
+        preset: { f1: 12, f2: 8, theta: 60 },
+        check: (f1, f2, th, fRes) => Math.abs(f1 - 12) < 0.1 && Math.abs(f2 - 8) < 0.1 && Math.abs(fRes - 4) < 0.15,
+        explain: '当两力夹角 θ = 180°（方向相反）时，合力最小：Fmin = |F₁ − F₂| = 4 N，方向与较大力 F₁ 相同！'
+      }
+    ];
+
+    const SLOPE_MISSIONS = [
+      {
+        id: 'sl1', title: '挑战 1：寻找斜面“恰好匀速下滑”的 μ',
+        desc: '倾角锁定 θ = 37°（sin37°≈0.6，cos37°≈0.8），调节动摩擦因数 μ 使物块恰好匀速下滑（a = 0）。',
+        preset: { slopeDeg: 37, slopeMu: 0.3, slopeM: 2 }, lockDeg: true,
+        check: (deg, mu) => deg === 37 && Math.abs(mu - 0.75) < 0.02,
+        explain: '匀速下滑受力平衡：mg sinθ = μ mg cosθ ⇒ μ = tanθ = tan37° = 0.75，与物块质量 m 无关！'
+      },
+      {
+        id: 'sl2', title: '挑战 2：找到刚好保持静止的最大整数倾角',
+        desc: '动摩擦因数锁定 μ = 0.50，调小斜面倾角到刚好不滑动的最大整数角（26°）并检验。',
+        preset: { slopeDeg: 45, slopeMu: 0.5, slopeM: 2 }, lockMu: true,
+        check: (deg, mu, a) => deg === 26 && a === 0,
+        explain: '临界静止条件：tanθ ≤ μ = 0.50（约 26.6°）。静止时静摩擦力 f = mg sinθ，注意不能直接用 μN 计算静摩擦！'
+      },
+      {
+        id: 'sl3', title: '挑战 3：精准控制下滑加速度 a = 4.0 m/s²',
+        desc: '倾角锁定 θ = 37°，调节 μ 使物块沿斜面下滑加速度恰好为 4.0 m/s²！',
+        preset: { slopeDeg: 37, slopeMu: 0.6, slopeM: 2 }, lockDeg: true,
+        check: (deg, mu, a) => deg === 37 && Math.abs(a - 4.0) < 0.15,
+        explain: '由牛顿第二定律：a = g(sinθ − μcosθ) = 10×(0.6 − 0.8μ) = 4.0 ⇒ μ = 0.25！'
+      }
+    ];
+
+    const QUIZ_QS = [
+      {
+        id: 'q1', title: '静摩擦力方向与运动方向',
+        stem: '关于静摩擦力，下列说法正确的是（　）',
+        options: [
+          'A. 静摩擦力的方向一定与物体运动方向相反',
+          'B. 静止的物体一定受到静摩擦力',
+          'C. 静摩擦力可以充当动力，使物体加速运动',
+          'D. 静摩擦力大小一定等于 μN'
+        ],
+        ans: 2,
+        explain: '静摩擦力阻碍的是“相对运动趋势”而非“运动”！例如人走路、随传送带加速的木块，静摩擦力就是动力；且静摩擦需由平衡或牛二定律求，选 C！'
+      },
+      {
+        id: 'q2', title: '作用力与反作用力 vs 平衡力',
+        stem: '放在水平桌面上的书本保持静止，下列哪一对力属于“作用力与反作用力”？（　）',
+        options: [
+          'A. 书本受到的重力与桌面对书本的支持力',
+          'B. 书本对桌面的压力与桌面对书本的支持力',
+          'C. 书本受到的重力与书本对桌面的压力',
+          'D. 地球对书本的引力与桌面对书本的支持力'
+        ],
+        ans: 1,
+        explain: '作用力与反作用力作用在【两个不同物体】上（A 对 B 与 B 对 A）；平衡力作用在【同一个物体】上！书对桌的压力与桌对书的支持力是相互作用力，选 B！'
+      },
+      {
+        id: 'q3', title: '超重与失重的本质判断',
+        stem: '小明站在电梯内的体重秤上，电梯正在【向下减速】准备停在一楼时，台秤示数与真实重力相比（　）',
+        options: [
+          'A. 示数大于重力（超重）',
+          'B. 示数小于重力（失重）',
+          'C. 示数等于重力',
+          'D. 示数为零（完全失重）'
+        ],
+        ans: 0,
+        explain: '超重失重只看【加速度方向】！“向下减速”意味着加速度方向【向上】，由 N − mg = ma 得 N = m(g + a) > mg，属于超重，选 A！'
+      },
+      {
+        id: 'q4', title: '惯性与牛顿第一定律',
+        stem: '关于物体的惯性，下列说法正确的是（　）',
+        options: [
+          'A. 汽车速度越快，刹车越难，说明速度越大惯性越大',
+          'B. 物体在太空中失重时，惯性消失了',
+          'C. 物体受力越大，惯性越小',
+          'D. 质量是物体惯性大小的唯一量度'
+        ],
+        ans: 3,
+        explain: '惯性是物体的固有属性，只与【质量】有关，与速度、受力、是否失重无关！选 D！'
+      },
+      {
+        id: 'q5', title: '斜面静态动态平衡',
+        stem: '物块静止在倾角为 θ 的固定斜面上。若缓慢增大倾角 θ，物块仍静止，则斜面对物块的（　）',
+        options: [
+          'A. 支持力增大，静摩擦力减小',
+          'B. 支持力减小，静摩擦力增大',
+          'C. 支持力和静摩擦力都增大',
+          'D. 支持力与静摩擦力的合力增大'
+        ],
+        ans: 1,
+        explain: 'N = mg cosθ，f = mg sinθ。θ 增大时 cosθ 减小 ⇒ N 减小；sinθ 增大 ⇒ f 增大！两者合力始终等于 mg，选 B！'
+      }
+    ];
+
+    const state = {
+      mod: 'vec',
+      soundOn: true,
+      dark: false,
+      score: 0,
+      cleared: new Set(),
+      vecMission: 0, f1: 10, f2: 10, theta: 45, vecFeedback: null,
+      slopeMission: 0, slopeDeg: 37, slopeMu: 0.3, slopeM: 2, slopeRunning: false, slopePos: 0, slopeVel: 0, slopeFeedback: null,
+      newtonSub: 'cart', cartF: 6, cartM: 2, cartMu: 0.2, cartPos: 0, cartVel: 0, cartRunning: false, cartFeedback: null,
+      elevAcc: 2, elevDir: 'up', elevM: 50,
+      quizIdx: 0, quizPicked: null
+    };
+
+    let audioCtx = null;
+    function beep(freqs, dur = 0.2, type = 'triangle') {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        freqs.forEach((f, i) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = type; o.frequency.setValueAtTime(f, now + i * 0.055);
+          g.gain.setValueAtTime(0.001, now + i * 0.055);
+          g.gain.exponentialRampToValueAtTime(0.08, now + i * 0.055 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now + i * 0.055); o.stop(now + i * 0.055 + dur + 0.02);
+        });
+      } catch (_) {}
+    }
+
+    function getTheme() {
+      const cs = getComputedStyle(document.documentElement);
+      const g = (v) => cs.getPropertyValue(v).trim();
+      return {
+        fg: g('--fg'), muted: g('--muted'), border: g('--border'),
+        primary: g('--primary'), success: g('--success'),
+        c1: g('--c1'), c2: g('--c2'), c3: g('--c3')
+      };
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, width = 3, label = '') {
+      const dx = x2 - x1, dy = y2 - y1;
+      if (Math.hypot(dx, dy) < 2) return;
+      const ang = Math.atan2(dy, dx);
+      ctx.save();
+      ctx.strokeStyle = color; ctx.fillStyle = color;
+      ctx.lineWidth = width; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      const head = 9;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+      ctx.closePath(); ctx.fill();
+      if (label) {
+        ctx.font = 'bold 12px monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, x2 + Math.cos(ang) * 16, y2 + Math.sin(ang) * 16);
+      }
+      ctx.restore();
+    }
+
+    function markCleared(id, pts = 20) {
+      if (!state.cleared.has(id)) {
+        state.cleared.add(id);
+        state.score += pts;
+      }
+      beep([523.25, 659.25, 783.99], 0.24);
+      document.getElementById('stat-score').textContent = String(state.score);
+      document.getElementById('stat-cleared').textContent = String(state.cleared.size);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById('mod-tabs');
+      nav.innerHTML = '';
+      MODULES.forEach(m => {
+        const b = document.createElement('button');
+        b.className = 'tab-btn' + (m.id === state.mod ? ' active' : '');
+        b.innerHTML = `<span class="tab-icon">${m.icon}</span><div><div class="tab-title">${m.title}</div><div class="tab-sub">${m.sub}</div></div>`;
+        b.addEventListener('click', () => {
+          state.mod = m.id;
+          state.slopeRunning = false; state.cartRunning = false;
+          renderAll();
+        });
+        nav.appendChild(b);
+      });
+    }
+
+    // ===== Module 1: Vector Composition =====
+    function renderVec() {
+      const m = VEC_MISSIONS[state.vecMission];
+      const rad = (state.theta * Math.PI) / 180;
+      const fRes = Math.sqrt(state.f1 * state.f1 + state.f2 * state.f2 + 2 * state.f1 * state.f2 * Math.cos(rad));
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div>
+            <h2 class="stage-h2">${m.title}</h2>
+            <p class="stage-desc">${m.desc}</p>
+          </div>
+          <div class="dot-row">
+            ${VEC_MISSIONS.map((vm, i) => `<button data-vi="${i}" class="dot-btn${i === state.vecMission ? ' active' : ''}">${state.cleared.has(vm.id) ? '✓ ' : ''}关${i + 1}</button>`).join('')}
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="canvas-box"><canvas id="vec-canvas"></canvas></div>
+          <div>
+            <div class="panel">
+              <div class="slider-group">
+                <div class="slider-label"><span>分力 F₁（水平向右）</span><strong class="mono c1">${state.f1} N</strong></div>
+                <input id="sl-f1" type="range" min="2" max="15" step="1" value="${state.f1}" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>分力 F₂</span><strong class="mono c2">${state.f2} N</strong></div>
+                <input id="sl-f2" type="range" min="2" max="15" step="1" value="${state.f2}" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>两力夹角 θ</span><strong class="mono c3">${state.theta}°</strong></div>
+                <input id="sl-th" type="range" min="0" max="180" step="5" value="${state.theta}" />
+              </div>
+            </div>
+            <div class="panel panel-accent">
+              <div class="kv"><span>实时合力 F合</span><strong class="mono c-success" style="font-size:18px">${fRes.toFixed(2)} N</strong></div>
+              <div class="kv mono" style="color:var(--muted);font-size:12px">F合 = √(F₁² + F₂² + 2F₁F₂cosθ)</div>
+              <div class="kv" style="color:var(--muted);font-size:12px">合力范围：[${Math.abs(state.f1 - state.f2)}, ${state.f1 + state.f2}] N</div>
+            </div>
+            <div class="btn-row"><button id="btn-check-vec" class="btn btn-primary btn-full">✓ 验证当前合力</button></div>
+          </div>
+        </div>
+        ${state.vecFeedback ? `
+          <div class="feedback${state.vecFeedback.ok ? '' : ' warn'}">
+            <div class="feedback-head">
+              <strong class="${state.vecFeedback.ok ? 'c-success' : 'c-warning'}">${state.vecFeedback.title}</strong>
+              ${state.vecFeedback.ok ? `<button id="btn-vec-next" class="btn btn-primary btn-sm">下一关 →</button>` : ''}
+            </div>
+            <p class="feedback-msg">${state.vecFeedback.msg}</p>
+          </div>
+        ` : ''}
+      `;
+      drawVecCanvas();
+      stage.querySelectorAll('.dot-btn').forEach(b => b.addEventListener('click', () => {
+        state.vecMission = +b.dataset.vi;
+        Object.assign(state, VEC_MISSIONS[state.vecMission].preset);
+        state.vecFeedback = null; renderVec();
+      }));
+      document.getElementById('sl-f1').addEventListener('input', e => { state.f1 = +e.target.value; renderVec(); });
+      document.getElementById('sl-f2').addEventListener('input', e => { state.f2 = +e.target.value; renderVec(); });
+      document.getElementById('sl-th').addEventListener('input', e => { state.theta = +e.target.value; renderVec(); });
+      document.getElementById('btn-check-vec').addEventListener('click', () => {
+        if (m.check(state.f1, state.f2, state.theta, fRes)) {
+          markCleared(m.id);
+          state.vecFeedback = { ok: true, title: '🎉 合成精准命中！', msg: m.explain };
+        } else {
+          beep([280, 220], 0.15, 'sine');
+          state.vecFeedback = { ok: false, title: `当前合力 ${fRes.toFixed(2)} N，还没达到目标哦！`, msg: '提示：先确认 F₁ 和 F₂ 的数值符合要求，再拖动夹角 θ（θ 越大，合力越小）。' };
+        }
+        renderVec();
+      });
+      const nxt = document.getElementById('btn-vec-next');
+      if (nxt) nxt.addEventListener('click', () => {
+        state.vecMission = (state.vecMission + 1) % VEC_MISSIONS.length;
+        Object.assign(state, VEC_MISSIONS[state.vecMission].preset);
+        state.vecFeedback = null; renderVec();
+      });
+    }
+
+    function drawVecCanvas() {
+      const cv = document.getElementById('vec-canvas'); if (!cv) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = cv.clientWidth || 440, H = cv.clientHeight || 280;
+      cv.width = W * dpr; cv.height = H * dpr;
+      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const T = getTheme(); ctx.clearRect(0, 0, W, H);
+      const ox = W * 0.42, oy = H * 0.72, scale = Math.min(W, H) / 30;
+      const rad = (state.theta * Math.PI) / 180;
+      const f1x = state.f1 * scale, f1y = 0;
+      const f2x = state.f2 * Math.cos(rad) * scale, f2y = -state.f2 * Math.sin(rad) * scale;
+      const rx = f1x + f2x, ry = f1y + f2y;
+      ctx.save(); ctx.strokeStyle = T.muted; ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(ox + f1x, oy + f1y); ctx.lineTo(ox + rx, oy + ry); ctx.lineTo(ox + f2x, oy + f2y); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.strokeStyle = T.c3; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(ox, oy, 26, -rad, 0); ctx.stroke();
+      ctx.fillStyle = T.c3; ctx.font = 'bold 12px monospace';
+      ctx.fillText(`θ=${state.theta}°`, ox + 30 * Math.cos(-rad / 2), oy + 30 * Math.sin(-rad / 2)); ctx.restore();
+      drawArrow(ctx, ox, oy, ox + f1x, oy + f1y, T.c1, 3.2, `F₁=${state.f1}N`);
+      drawArrow(ctx, ox, oy, ox + f2x, oy + f2y, T.c2, 3.2, `F₂=${state.f2}N`);
+      drawArrow(ctx, ox, oy, ox + rx, oy + ry, T.success, 4, 'F合');
+      ctx.beginPath(); ctx.arc(ox, oy, 5, 0, Math.PI * 2); ctx.fillStyle = T.fg; ctx.fill();
+    }
+
+    // ===== Module 2: Inclined Plane =====
+    function getSlopePhy() {
+      const rad = (state.slopeDeg * Math.PI) / 180;
+      const mg = state.slopeM * G;
+      const gx = mg * Math.sin(rad), gy = mg * Math.cos(rad);
+      const fMax = state.slopeMu * gy;
+      const slides = gx > fMax + 1e-4;
+      return { rad, mg, gx, gy, fMax, slides, f: slides ? fMax : gx, a: slides ? (gx - fMax) / state.slopeM : 0 };
+    }
+
+    function renderSlope() {
+      const m = SLOPE_MISSIONS[state.slopeMission], phy = getSlopePhy();
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div>
+            <h2 class="stage-h2">${m.title}</h2>
+            <p class="stage-desc">${m.desc}</p>
+          </div>
+          <div class="dot-row">
+            ${SLOPE_MISSIONS.map((sm, i) => `<button data-si="${i}" class="dot-btn${i === state.slopeMission ? ' active' : ''}">${state.cleared.has(sm.id) ? '✓ ' : ''}关${i + 1}</button>`).join('')}
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="canvas-box"><canvas id="slope-canvas"></canvas></div>
+            <div class="legend">
+              <span>🔵 支持力 N=mg cosθ</span><span>🟠 重力 G=mg</span><span>🟣 摩擦力 f（${phy.slides ? '滑动 μN' : '静摩擦=mg sinθ'}）</span>
+            </div>
+          </div>
+          <div>
+            <div class="panel">
+              <div class="slider-group">
+                <div class="slider-label"><span>斜面倾角 θ</span><strong class="mono c-primary">${state.slopeDeg}°</strong></div>
+                <input id="sl-deg" type="range" min="5" max="55" step="1" value="${state.slopeDeg}" ${m.lockDeg ? 'disabled' : ''} />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>摩擦因数 μ</span><strong class="mono c3">${state.slopeMu.toFixed(2)}</strong></div>
+                <input id="sl-mu" type="range" min="0.05" max="1.00" step="0.05" value="${state.slopeMu}" ${m.lockMu ? 'disabled' : ''} />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>物块质量 m</span><strong class="mono">${state.slopeM} kg</strong></div>
+                <input id="sl-m" type="range" min="1" max="5" step="1" value="${state.slopeM}" />
+              </div>
+            </div>
+            <div class="panel mono">
+              <div class="kv"><span>下滑分力 mg sinθ</span><strong>${phy.gx.toFixed(2)} N</strong></div>
+              <div class="kv"><span>最大静摩擦 μN</span><strong>${phy.fMax.toFixed(2)} N</strong></div>
+              <div class="kv"><span>当前摩擦力 f</span><strong class="c3">${phy.f.toFixed(2)} N</strong></div>
+              <div class="kv kv-sep"><span>状态与加速度</span><strong class="${phy.slides ? 'c-warning' : 'c-success'}">${phy.slides ? `下滑 a=${phy.a.toFixed(2)} m/s²` : '平衡静止 (a=0)'}</strong></div>
+            </div>
+            <div class="btn-row">
+              <button id="btn-rel-slope" class="btn">▶ 释放模拟</button>
+              <button id="btn-chk-slope" class="btn btn-primary">✓ 检验方案</button>
+            </div>
+          </div>
+        </div>
+        ${state.slopeFeedback ? `
+          <div class="feedback${state.slopeFeedback.ok ? '' : ' warn'}">
+            <div class="feedback-head">
+              <strong class="${state.slopeFeedback.ok ? 'c-success' : 'c-warning'}">${state.slopeFeedback.title}</strong>
+              ${state.slopeFeedback.ok ? `<button id="btn-slope-next" class="btn btn-primary btn-sm">下一关 →</button>` : ''}
+            </div>
+            <p class="feedback-msg">${state.slopeFeedback.msg}</p>
+          </div>
+        ` : ''}
+      `;
+      drawSlopeCanvas();
+      stage.querySelectorAll('.dot-btn').forEach(b => b.addEventListener('click', () => {
+        state.slopeMission = +b.dataset.si;
+        Object.assign(state, SLOPE_MISSIONS[state.slopeMission].preset);
+        state.slopePos = 0; state.slopeVel = 0; state.slopeRunning = false; state.slopeFeedback = null;
+        renderSlope();
+      }));
+      document.getElementById('sl-deg').addEventListener('input', e => { state.slopeDeg = +e.target.value; state.slopePos = 0; state.slopeRunning = false; renderSlope(); });
+      document.getElementById('sl-mu').addEventListener('input', e => { state.slopeMu = +e.target.value; state.slopePos = 0; state.slopeRunning = false; renderSlope(); });
+      document.getElementById('sl-m').addEventListener('input', e => { state.slopeM = +e.target.value; renderSlope(); });
+      document.getElementById('btn-rel-slope').addEventListener('click', () => {
+        state.slopePos = 0; state.slopeVel = phy.slides ? 0 : (Math.abs(phy.gx - phy.fMax) < 0.25 ? 0.8 : 0);
+        state.slopeRunning = true;
+      });
+      document.getElementById('btn-chk-slope').addEventListener('click', () => {
+        if (m.check(state.slopeDeg, state.slopeMu, phy.a)) {
+          markCleared(m.id);
+          state.slopeFeedback = { ok: true, title: '🎉 斜面力学解析完全正确！', msg: m.explain };
+        } else {
+          beep([280, 220], 0.15, 'sine');
+          state.slopeFeedback = { ok: false, title: '还没达到目标条件哦！', msg: '对比下滑分力 mg sinθ 与 μmg cosθ，利用 a = g(sinθ − μcosθ) 精确计算。' };
+        }
+        renderSlope();
+      });
+      const nxt = document.getElementById('btn-slope-next');
+      if (nxt) nxt.addEventListener('click', () => {
+        state.slopeMission = (state.slopeMission + 1) % SLOPE_MISSIONS.length;
+        Object.assign(state, SLOPE_MISSIONS[state.slopeMission].preset);
+        state.slopePos = 0; state.slopeVel = 0; state.slopeRunning = false; state.slopeFeedback = null;
+        renderSlope();
+      });
+    }
+
+    function drawSlopeCanvas() {
+      const cv = document.getElementById('slope-canvas'); if (!cv) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = cv.clientWidth || 440, H = cv.clientHeight || 280;
+      cv.width = W * dpr; cv.height = H * dpr;
+      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const T = getTheme(), phy = getSlopePhy();
+      ctx.clearRect(0, 0, W, H);
+      const baseY = H - 28, leftX = 44, slopeLen = Math.min(W - 92, 300);
+      const rightX = leftX + slopeLen * Math.cos(phy.rad), topY = baseY - slopeLen * Math.sin(phy.rad);
+      ctx.save(); ctx.fillStyle = T.border; ctx.globalAlpha = 0.45;
+      ctx.beginPath(); ctx.moveTo(leftX, baseY); ctx.lineTo(rightX, baseY); ctx.lineTo(leftX, topY); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1; ctx.strokeStyle = T.muted; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+      const dist = 52 + Math.min(slopeLen - 90, state.slopePos * 34);
+      const bx = leftX + dist * Math.cos(phy.rad), by = topY + dist * Math.sin(phy.rad);
+      const bw = 36, bh = 24;
+      const cx = bx + (bh / 2) * Math.sin(phy.rad), cy = by - (bh / 2) * Math.cos(phy.rad);
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(phy.rad);
+      ctx.fillStyle = T.primary; ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(`${state.slopeM}kg`, 0, 0); ctx.restore();
+      const sc = 2.4;
+      drawArrow(ctx, cx, cy, cx, cy + phy.mg * sc, T.c2, 3, 'G');
+      drawArrow(ctx, cx, cy, cx + phy.gy * Math.sin(phy.rad) * sc, cy - phy.gy * Math.cos(phy.rad) * sc, T.c1, 3, 'N');
+      drawArrow(ctx, cx, cy, cx - phy.f * Math.cos(phy.rad) * sc, cy - phy.f * Math.sin(phy.rad) * sc, T.c3, 3, 'f');
+    }
+
+    // ===== Module 3: Newton's 2nd Law & Elevator =====
+    function renderNewton() {
+      const fMax = state.cartMu * state.cartM * G;
+      const moves = state.cartF > fMax + 1e-4;
+      const cartA = moves ? (state.cartF - fMax) / state.cartM : 0;
+      const elevN = Math.max(0, state.elevM * (G + state.elevAcc));
+      const elevStatus = state.elevAcc > 0 ? '超重（N > mg）' : (state.elevAcc < 0 ? (state.elevAcc <= -10 ? '完全失重（N = 0）' : '失重（N < mg）') : '正常平衡（N = mg）');
+      const elevMotion = (state.elevDir === 'up' && state.elevAcc > 0) ? '向上加速'
+        : (state.elevDir === 'up' && state.elevAcc < 0) ? '向上减速'
+        : (state.elevDir === 'down' && state.elevAcc > 0) ? '向下减速'
+        : (state.elevDir === 'down' && state.elevAcc < 0) ? '向下加速' : '匀速运动';
+
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `
+        <div class="stage-head">
+          <h2 class="stage-h2">🚀 牛顿第二定律实验室（F合 = ma）</h2>
+          <div class="seg">
+            <button id="sub-cart" class="${state.newtonSub === 'cart' ? 'active' : ''}">小车拉动</button>
+            <button id="sub-elev" class="${state.newtonSub === 'elevator' ? 'active' : ''}">电梯超重失重</button>
+          </div>
+        </div>
+        ${state.newtonSub === 'cart' ? `
+          <div class="panel" style="margin-bottom:12px">
+            <strong>🎯 实验任务：</strong>小车质量 m = 2 kg，地面 μ = 0.2（滑动摩擦 f = 4 N），调节水平拉力 F，让小车获得恰好 <strong>a = 3.0 m/s²</strong> 的加速度！
+          </div>
+          <div class="grid-2">
+            <div class="canvas-box"><canvas id="cart-canvas" style="height:210px"></canvas></div>
+            <div>
+              <div class="panel">
+                <div class="slider-group">
+                  <div class="slider-label"><span>水平拉力 F</span><strong class="mono c1">${state.cartF} N</strong></div>
+                  <input id="sl-cf" type="range" min="0" max="20" step="1" value="${state.cartF}" />
+                </div>
+                <div class="kv mono kv-sep"><span>摩擦力 μmg</span><strong>${fMax.toFixed(1)} N</strong></div>
+                <div class="kv mono"><span>水平合力 F − f</span><strong>${moves ? (state.cartF - fMax).toFixed(1) : '0.0'} N</strong></div>
+                <div class="kv mono"><span>加速度 a = F合/m</span><strong class="c-success">${cartA.toFixed(2)} m/s²</strong></div>
+              </div>
+              <div class="btn-row">
+                <button id="btn-run-cart" class="btn">▶ 启动小车</button>
+                <button id="btn-chk-cart" class="btn btn-primary">✓ 验证 a=3.0</button>
+              </div>
+            </div>
+          </div>
+          ${state.cartFeedback ? `<div class="feedback${state.cartFeedback.ok ? '' : ' warn'}"><strong>${state.cartFeedback.title}</strong>：${state.cartFeedback.msg}</div>` : ''}
+        ` : `
+          <div class="grid-2">
+            <div class="panel">
+              <div style="font-weight:700;margin-bottom:10px">电梯内质量 m = 50 kg（重力 500 N）</div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:6px">切换电梯速度方向（上升 / 下降）：</div>
+              <div class="btn-row" style="margin-top:0;margin-bottom:14px">
+                <button id="el-up" class="btn${state.elevDir === 'up' ? ' btn-primary' : ''}">⬆ 正在上升</button>
+                <button id="el-dn" class="btn${state.elevDir === 'down' ? ' btn-primary' : ''}">⬇ 正在下降</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>加速度 a（正向上，负向下）</span><strong class="mono c-primary">${state.elevAcc > 0 ? '+' : ''}${state.elevAcc} m/s²</strong></div>
+                <input id="sl-ea" type="range" min="-10" max="6" step="1" value="${state.elevAcc}" />
+              </div>
+            </div>
+            <div class="panel panel-accent" style="text-align:center">
+              <div style="font-size:12.5px;color:var(--muted)">当前状态：<strong style="color:var(--fg)">${elevMotion}</strong></div>
+              <div class="mono ${state.elevAcc > 0 ? 'c-warning' : (state.elevAcc < 0 ? 'c1' : 'c-success')}" style="font-size:28px;font-weight:800;margin:10px 0">
+                台秤 N = ${elevN} N
+              </div>
+              <div class="pill" style="margin-bottom:12px">${elevStatus}</div>
+              <p class="feedback-msg" style="text-align:left;color:var(--muted);border-top:1px solid var(--border);padding-top:10px">
+                <strong>💡 规律：</strong>由 N − mg = ma 得 <strong>N = m(g + a)</strong>。切换“上升/下降”会发现：超重还是失重<strong>只看加速度方向，不看速度方向</strong>！
+              </p>
+            </div>
+          </div>
+        `}
+      `;
+      document.getElementById('sub-cart').addEventListener('click', () => { state.newtonSub = 'cart'; renderNewton(); });
+      document.getElementById('sub-elev').addEventListener('click', () => { state.newtonSub = 'elevator'; renderNewton(); });
+      if (state.newtonSub === 'cart') {
+        drawCartCanvas();
+        document.getElementById('sl-cf').addEventListener('input', e => { state.cartF = +e.target.value; state.cartPos = 0; state.cartVel = 0; state.cartRunning = false; renderNewton(); });
+        document.getElementById('btn-run-cart').addEventListener('click', () => { state.cartPos = 0; state.cartVel = 0; state.cartRunning = true; });
+        document.getElementById('btn-chk-cart').addEventListener('click', () => {
+          if (Math.abs(cartA - 3.0) < 0.05) {
+            markCleared('cart1');
+            state.cartFeedback = { ok: true, title: '🎉 验证通过（F = 10 N）', msg: '由 F − μmg = ma 得 F = ma + μmg = 2×3 + 4 = 10 N！' };
+          } else {
+            beep([280, 220], 0.15, 'sine');
+            state.cartFeedback = { ok: false, title: `当前加速度 ${cartA.toFixed(2)} m/s²`, msg: '别忘了克服摩擦力 f = 4 N！F = ma + f = 10 N。' };
+          }
+          renderNewton();
+        });
+      } else {
+        document.getElementById('el-up').addEventListener('click', () => { state.elevDir = 'up'; renderNewton(); });
+        document.getElementById('el-dn').addEventListener('click', () => { state.elevDir = 'down'; renderNewton(); });
+        document.getElementById('sl-ea').addEventListener('input', e => { state.elevAcc = +e.target.value; renderNewton(); });
+      }
+    }
+
+    function drawCartCanvas() {
+      const cv = document.getElementById('cart-canvas'); if (!cv) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = cv.clientWidth || 440, H = cv.clientHeight || 210;
+      cv.width = W * dpr; cv.height = H * dpr;
+      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const T = getTheme(); const fMax = state.cartMu * state.cartM * G;
+      const fAct = Math.min(state.cartF, fMax);
+      ctx.clearRect(0, 0, W, H);
+      const gy = H - 40;
+      ctx.strokeStyle = T.muted; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(18, gy); ctx.lineTo(W - 18, gy); ctx.stroke();
+      const cx = 70 + Math.min(W - 140, state.cartPos * 22), cy = gy - 20;
+      ctx.fillStyle = T.primary; ctx.fillRect(cx - 26, cy - 16, 52, 32);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('2kg', cx, cy);
+      if (state.cartF > 0) drawArrow(ctx, cx + 26, cy, cx + 26 + state.cartF * 4.5, cy, T.c1, 3, `F=${state.cartF}N`);
+      if (fAct > 0) drawArrow(ctx, cx - 26, cy + 10, cx - 26 - fAct * 4.5, cy + 10, T.c3, 2.6, `f=${fAct.toFixed(0)}N`);
+    }
+
+    // ===== Module 4: Quiz =====
+    function renderQuiz() {
+      const q = QUIZ_QS[state.quizIdx], stage = document.getElementById('stage');
+      stage.innerHTML = `
+        <div class="stage-head">
+          <div>
+            <h2 class="stage-h2">📝 ${q.title}（${state.quizIdx + 1} / ${QUIZ_QS.length}）</h2>
+            <p class="stage-desc">高一力学必考概念辨析，答完即看深度讲解</p>
+          </div>
+          <div class="dot-row">
+            ${QUIZ_QS.map((it, i) => `<button data-qi="${i}" class="dot-btn${i === state.quizIdx ? ' active' : ''}">${state.cleared.has(it.id) ? '✓' : i + 1}</button>`).join('')}
+          </div>
+        </div>
+        <div class="quiz-stem">${q.stem}</div>
+        <div class="opt-list">
+          ${q.options.map((opt, i) => {
+            let cls = 'opt-btn';
+            if (state.quizPicked !== null) {
+              if (i === q.ans) cls += ' correct';
+              else if (i === state.quizPicked) cls += ' wrong';
+            }
+            return `<button data-opt="${i}" class="${cls}">${opt}</button>`;
+          }).join('')}
+        </div>
+        ${state.quizPicked !== null ? `
+          <div class="feedback${state.quizPicked === q.ans ? '' : ' warn'}">
+            <div class="feedback-head">
+              <strong class="${state.quizPicked === q.ans ? 'c-success' : 'c-warning'}">${state.quizPicked === q.ans ? '🎉 概念清晰，回答正确！' : '💡 正确答案：' + q.options[q.ans]}</strong>
+              <button id="btn-q-next" class="btn btn-primary btn-sm">下一题 →</button>
+            </div>
+            <p class="feedback-msg"><strong>名师解析：</strong>${q.explain}</p>
+          </div>
+        ` : ''}
+      `;
+      stage.querySelectorAll('.dot-btn').forEach(b => b.addEventListener('click', () => { state.quizIdx = +b.dataset.qi; state.quizPicked = null; renderQuiz(); }));
+      stage.querySelectorAll('.opt-btn').forEach(b => b.addEventListener('click', () => {
+        if (state.quizPicked !== null) return;
+        state.quizPicked = +b.dataset.opt;
+        if (state.quizPicked === q.ans) markCleared(q.id, 15);
+        else beep([280, 220], 0.16, 'sine');
+        renderQuiz();
+      }));
+      const nxt = document.getElementById('btn-q-next');
+      if (nxt) nxt.addEventListener('click', () => { state.quizIdx = (state.quizIdx + 1) % QUIZ_QS.length; state.quizPicked = null; renderQuiz(); });
+    }
+
+    let lastT = 0;
+    function loop(ts) {
+      const dt = Math.min(0.05, (ts - lastT) / 1000 || 0.016);
+      lastT = ts;
+      if (state.mod === 'slope' && state.slopeRunning) {
+        const phy = getSlopePhy();
+        state.slopeVel += phy.a * dt;
+        state.slopePos += state.slopeVel * dt;
+        if (state.slopePos > 6.5) state.slopeRunning = false;
+        drawSlopeCanvas();
+      }
+      if (state.mod === 'newton' && state.newtonSub === 'cart' && state.cartRunning) {
+        const fMax = state.cartMu * state.cartM * G;
+        const a = state.cartF > fMax ? (state.cartF - fMax) / state.cartM : 0;
+        state.cartVel += a * dt;
+        state.cartPos += state.cartVel * dt;
+        if (state.cartPos > 14 || a === 0) state.cartRunning = false;
+        drawCartCanvas();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function renderAll() {
+      renderTabs();
+      if (state.mod === 'vec') renderVec();
+      else if (state.mod === 'slope') renderSlope();
+      else if (state.mod === 'newton') renderNewton();
+      else if (state.mod === 'quiz') renderQuiz();
+    }
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      document.getElementById('btn-sound').textContent = state.soundOn ? '🔊 音效' : '🔇 静音';
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      state.dark = !state.dark;
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.getElementById('btn-theme').textContent = state.dark ? '☀️ 浅色' : '🌙 深色';
+      if (state.mod === 'vec') drawVecCanvas();
+      if (state.mod === 'slope') drawSlopeCanvas();
+      if (state.mod === 'newton' && state.newtonSub === 'cart') drawCartCanvas();
+    });
+
+    document.getElementById('btn-share').addEventListener('click', () => {
+      const txt = `我在《力学破壁工坊 · 高一物理力学互动游戏》中已获得 ${state.score} 分，通关 ${state.cleared.size}/12 项力学挑战！点开离线网页一起练斜面摩擦、平行四边形定则和牛顿第二定律吧！`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('已复制成绩单，去微信粘贴分享给朋友吧！')).catch(() => showToast(txt));
+      } else {
+        showToast('已生成成绩：' + state.score + ' 分（' + state.cleared.size + '/12 项）');
+      }
+    });
+
+    renderAll();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
